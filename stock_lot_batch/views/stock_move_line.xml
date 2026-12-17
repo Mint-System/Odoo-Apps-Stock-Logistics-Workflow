@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_move_line_view_search" model="ir.ui.view">
+        <field name="name">stock_lot_batch.stock_move_line_view_search</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.stock_move_line_view_search"/>
+        <field name="arch" type="xml">
+            <field name="lot_id" position="after">
+                <field name="lot_batch_id" groups="stock.group_production_lot"/>
+            </field>
+            <filter name="groupby_product_id" position="after">
+                <filter name="group_by_lot_batch" string="Lot Batch" context="{'group_by': 'lot_batch_id'}" groups="stock.group_production_lot"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

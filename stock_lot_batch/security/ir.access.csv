@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_stock_lot_batch_user,stock.lot.batch.user,stock.lot.batch,stock.group_stock_user,crud,
+access_stock_lot_batch_internal,stock.lot.batch.internal,stock.lot.batch,base.group_user,r,

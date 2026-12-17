@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_lot_batch_view_form" model="ir.ui.view">
+        <field name="name">stock.lot.batch.form</field>
+        <field name="model">stock.lot.batch</field>
+        <field name="arch" type="xml">
+            <form string="Batch" create="0">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_stock" type="object" class="oe_stat_button" icon="inventory_2">
+                            <field name="quantity" widget="statinfo" string="On Hand"/>
+                        </button>
+                        <button name="action_view_deliveries" type="object" class="oe_stat_button" icon="local_shipping">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Deliveries</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <field name="product_tmpl_id"/>
+                        <field name="supplier_batch"/>
+                        <field name="uom_id" groups="uom.group_uom"/>
+                    </group>
+                    <notebook>
+                        <page string="Lots" name="lots">
+                            <field name="lot_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="product_id"/>
+                                    <field name="product_qty"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="stock_lot_batch_view_list" model="ir.ui.view">
+        <field name="name">stock.lot.batch.list</field>
+        <field name="model">stock.lot.batch</field>
+        <field name="arch" type="xml">
+            <list string="Batches" create="0">
+                <field name="name" decoration-bf="1"/>
+                <field name="product_tmpl_id"/>
+                <field name="supplier_batch" optional="show"/>
+                <field name="quantity"/>
+                <field name="uom_id" groups="uom.group_uom"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="stock_lot_batch_view_search" model="ir.ui.view">
+        <field name="name">stock.lot.batch.search</field>
+        <field name="model">stock.lot.batch</field>
+        <field name="arch" type="xml">
+            <search string="Batches">
+                <field name="name"/>
+                <field name="product_tmpl_id"/>
+                <field name="supplier_batch"/>
+                <group>
+                    <filter name="group_by_product" string="Product" context="{'group_by': 'product_tmpl_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="stock_lot_batch_action" model="ir.actions.act_window">
+        <field name="name">Batches</field>
+        <field name="res_model">stock.lot.batch</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="stock_lot_batch_menu"
+        action="stock_lot_batch_action"
+        parent="stock.menu_stock_inventory_control"
+        groups="stock.group_production_lot"
+        sequence="102"/>
+</odoo>

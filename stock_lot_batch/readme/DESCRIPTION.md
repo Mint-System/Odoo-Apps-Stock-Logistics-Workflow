@@ -1,0 +1,1 @@
+Group the lots of product variants into one batch.
